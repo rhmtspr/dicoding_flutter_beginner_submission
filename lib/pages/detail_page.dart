@@ -27,36 +27,65 @@ class DetailPage extends StatelessWidget {
           },
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            /// IMAGE
-            Center(child: Image.asset(imagePath, height: 200)),
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// IMAGE
+          Center(child: Image.asset(imagePath, height: 200)),
 
-            const SizedBox(height: 20),
+          const SizedBox(height: 20),
 
-            /// TITLE
-            Text(
-              title,
-              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          Container(
+            padding: EdgeInsets.all(18),
+            width: double.infinity,
+            decoration: BoxDecoration(
+              border: Border.all(color: Color(0xff191919), width: 1),
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+              gradient: const LinearGradient(
+                colors: [Color(0xFF282828), Color(0xFF191919)],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
             ),
-
-            const SizedBox(height: 4),
-
-            /// SUBTITLE
-            Text(subtitle, style: const TextStyle(color: Colors.grey)),
-
-            const SizedBox(height: 12),
-
-            /// PRICE
-            Text(
-              price,
-              style: const TextStyle(fontSize: 18, color: Colors.green),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        SizedBox(height: 3),
+                        Text(
+                          subtitle,
+                          style: const TextStyle(color: Colors.grey),
+                        ),
+                      ],
+                    ),
+                    Text(
+                      price,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        color: Colors.orange,
+                      ),
+                    ),
+                  ],
+                ),
+                Text('Description will be coming soon'),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
