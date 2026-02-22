@@ -1,49 +1,83 @@
 import 'package:flutter/material.dart';
 
-class ParallelogramClipper extends CustomClipper<Path> {
+class BottomSkewClipper extends CustomClipper<Path> {
   final double skew;
 
-  ParallelogramClipper({this.skew = 30});
+  BottomSkewClipper({this.skew = 30});
 
   @override
   Path getClip(Size size) {
-    Path path = Path();
-    double skewOffset = 20.0; // Adjust this value to control the skew amount
-
-    // Define the parallelogram vertices:
-    path.moveTo(skewOffset, 0.0); // Top-left point (shifted right)
-    path.lineTo(size.width, 0.0); // Top-right point
-    path.lineTo(
-      size.width - skewOffset,
-      size.height,
-    ); // Bottom-right point (shifted left)
-    path.lineTo(0.0, size.height); // Bottom-left point
-    path.close(); // Connect back to the start
+    final path = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width, size.height - skew)
+      ..lineTo(0, size.height)
+      ..close();
 
     return path;
   }
 
   @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
+  bool shouldReclip(covariant BottomSkewClipper oldClipper) {
+    return oldClipper.skew != skew;
+  }
+}
+
+class SmallBottomSkewClipper extends CustomClipper<Path> {
+  final double skew;
+
+  SmallBottomSkewClipper({this.skew = 30});
+
+  @override
+  Path getClip(Size size) {
+    final path = Path()
+      ..moveTo(0, 20)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width, size.height - skew)
+      ..lineTo(0, size.height)
+      ..close();
+
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant SmallBottomSkewClipper oldClipper) {
+    return oldClipper.skew != skew;
+  }
 }
 
 class ParallelogramClipperWidget extends StatelessWidget {
-  const ParallelogramClipperWidget({super.key});
+  final Widget child;
+
+  const ParallelogramClipperWidget({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
     return ClipPath(
-      clipper: ParallelogramClipper(),
+      clipper: BottomSkewClipper(),
       child: Container(
-        width: 200,
-        height: 100,
+        width: double.infinity,
+        height: 260,
         color: Colors.green, // The color of the parallelogram
-        child: Center(
-          child: Text(
-            'Clipped Parallelogram',
-            style: TextStyle(color: Colors.white, fontSize: 16),
-          ),
-        ),
+        child: child,
+      ),
+    );
+  }
+}
+
+class SmallParallelogramWidget extends StatelessWidget {
+  final Widget child;
+
+  const SmallParallelogramWidget({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipPath(
+      clipper: SmallBottomSkewClipper(),
+      child: Container(
+        padding: const EdgeInsets.all(18),
+        color: Colors.blueAccent, // The color of the parallelogram
+        child: child,
       ),
     );
   }
