@@ -56,19 +56,34 @@ class HomePage extends StatelessWidget {
                 ),
                 SizedBox(width: 10),
                 Expanded(
-                  child: SmallParallelogramWidget(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: FavoriteButton(),
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DetailPage(
+                            title: 'PEUGEOT - LR01',
+                            subtitle: 'Road Bike',
+                            price: '\$999.99',
+                            imagePath: 'images/helm.png',
+                          ),
                         ),
-                        Center(child: Image.asset('images/helm.png')),
-                        Text('Road Bike'),
-                        Text('PEUGEOT - LR01'),
-                        Text('\$999.99'),
-                      ],
+                      );
+                    },
+                    child: SmallParallelogramWidget(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: FavoriteButton(),
+                          ),
+                          Center(child: Image.asset('images/helm.png')),
+                          Text('Road Bike'),
+                          Text('PEUGEOT - LR01'),
+                          Text('\$999.99'),
+                        ],
+                      ),
                     ),
                   ),
                 ),
