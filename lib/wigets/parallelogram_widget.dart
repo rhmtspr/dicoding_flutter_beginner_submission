@@ -23,29 +23,6 @@ class BottomSkewClipper extends CustomClipper<Path> {
   }
 }
 
-class SmallBottomSkewClipper extends CustomClipper<Path> {
-  final double skew;
-
-  SmallBottomSkewClipper({this.skew = 30});
-
-  @override
-  Path getClip(Size size) {
-    final path = Path()
-      ..moveTo(0, 20)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width, size.height - skew)
-      ..lineTo(0, size.height)
-      ..close();
-
-    return path;
-  }
-
-  @override
-  bool shouldReclip(covariant SmallBottomSkewClipper oldClipper) {
-    return oldClipper.skew != skew;
-  }
-}
-
 class ParallelogramClipperWidget extends StatelessWidget {
   final Widget child;
 
@@ -65,9 +42,89 @@ class ParallelogramClipperWidget extends StatelessWidget {
   }
 }
 
+class SmallBottomSkewClipper extends CustomClipper<Path> {
+  final double skew;
+  final double radius;
+
+  SmallBottomSkewClipper({this.skew = 30, this.radius = 12});
+
+  @override
+  Path getClip(Size size) {
+    final r = radius;
+
+    final path = Path()
+      ..moveTo(r, 20) // start slightly right (top-left rounding)
+      // TOP LINE
+      ..lineTo(size.width - r, 0)
+      ..quadraticBezierTo(size.width, 0, size.width, r)
+      // RIGHT SIDE
+      ..lineTo(size.width, size.height - skew - r)
+      ..quadraticBezierTo(
+        size.width,
+        size.height - skew,
+        size.width - r,
+        size.height - skew,
+      )
+      // BOTTOM SKEW
+      ..lineTo(r, size.height - r)
+      ..quadraticBezierTo(0, size.height, 0, size.height - r)
+      // LEFT SIDE
+      ..lineTo(0, 10 + r)
+      ..quadraticBezierTo(0, 20, r, 20)
+      ..close();
+
+    return path;
+  }
+
+  @override
+  bool shouldReclip(covariant SmallBottomSkewClipper oldClipper) =>
+      oldClipper.skew != skew || oldClipper.radius != radius;
+}
+
+class SmallSkewBorderPainter extends CustomPainter {
+  final double skew;
+  final double radius;
+
+  SmallSkewBorderPainter({this.skew = 30, this.radius = 12});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final r = radius;
+
+    final paint = Paint()
+      ..color = Colors.white10
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+
+    final path = Path()
+      ..moveTo(r, 20)
+      ..lineTo(size.width - r, 0)
+      ..quadraticBezierTo(size.width, 0, size.width, r)
+      ..lineTo(size.width, size.height - skew - r)
+      ..quadraticBezierTo(
+        size.width,
+        size.height - skew,
+        size.width - r,
+        size.height - skew,
+      )
+      ..lineTo(r, size.height - r)
+      ..quadraticBezierTo(0, size.height, 0, size.height - r)
+      ..lineTo(0, 20 + r)
+      ..quadraticBezierTo(0, 20, r, 20)
+      ..close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant SmallSkewBorderPainter oldDelegate) =>
+      oldDelegate.skew != skew || oldDelegate.radius != radius;
+}
+
 class SmallParallelogramWidget extends StatelessWidget {
   final Widget child;
   final double skew = 30;
+  final double radius = 12;
 
   const SmallParallelogramWidget({super.key, required this.child});
 
@@ -79,7 +136,7 @@ class SmallParallelogramWidget extends StatelessWidget {
     return CustomPaint(
       foregroundPainter: SmallSkewBorderPainter(skew: skew),
       child: ClipPath(
-        clipper: SmallBottomSkewClipper(skew: skew),
+        clipper: SmallBottomSkewClipper(skew: skew, radius: radius),
         child: Container(
           decoration: BoxDecoration(
             gradient: LinearGradient(
@@ -96,31 +153,14 @@ class SmallParallelogramWidget extends StatelessWidget {
   }
 }
 
-class SmallSkewBorderPainter extends CustomPainter {
-  final double skew;
+Path buildParallelogramPath(Size size, double skew, double radius) {
+  final path = Path();
 
-  SmallSkewBorderPainter({this.skew = 30});
+  path.moveTo(0, 0);
+  path.lineTo(size.width, 0);
+  path.lineTo(size.width, size.height - skew);
+  path.lineTo(0, size.height);
+  path.close();
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = Colors
-          .white10 // Your border color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.5; // Your border thickness
-
-    // Use the exact same path logic as your clipper
-    final path = Path()
-      ..moveTo(0, 20)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width, size.height - skew)
-      ..lineTo(0, size.height)
-      ..close();
-
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(covariant SmallSkewBorderPainter oldDelegate) =>
-      oldDelegate.skew != skew;
+  return path;
 }
