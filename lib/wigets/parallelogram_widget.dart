@@ -67,48 +67,39 @@ class ParallelogramClipperWidget extends StatelessWidget {
 
 class SmallParallelogramWidget extends StatelessWidget {
   final Widget child;
+  final double skew = 30;
 
   const SmallParallelogramWidget({super.key, required this.child});
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final surface = theme.colorScheme.surface;
+    // final theme = Theme.of(context);
+    // final surface = theme.colorScheme.surface;
 
-    return ClipPath(
-      clipper: SmallBottomSkewClipper(),
-      child: Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFF2C2C32), // Lighter top-left
-              Color(0xFF141416),
-            ],
-          ),
-          color: surface.withValues(alpha: 0.6),
-          border: Border.all(color: Colors.white10),
-          borderRadius: BorderRadius.all(Radius.circular(24)),
-          boxShadow: [
-            BoxShadow(
-              color: surface.withValues(alpha: 0.3),
-              offset: const Offset(0, 20),
-              blurRadius: 20,
+    return CustomPaint(
+      foregroundPainter: SmallSkewBorderPainter(skew: skew),
+      child: ClipPath(
+        clipper: SmallBottomSkewClipper(skew: skew),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [Color(0xFF2C2C32), Color(0xFF141416)],
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             ),
-          ],
+          ),
+          padding: const EdgeInsets.all(18),
+          child: child,
         ),
-        padding: const EdgeInsets.all(18), // The color of the parallelogram
-        child: child,
       ),
     );
   }
 }
 
-class SkewBorderPainter extends CustomPainter {
+class SmallSkewBorderPainter extends CustomPainter {
   final double skew;
 
-  SkewBorderPainter({this.skew = 30});
+  SmallSkewBorderPainter({this.skew = 30});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -130,6 +121,6 @@ class SkewBorderPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant SkewBorderPainter oldDelegate) =>
+  bool shouldRepaint(covariant SmallSkewBorderPainter oldDelegate) =>
       oldDelegate.skew != skew;
 }
