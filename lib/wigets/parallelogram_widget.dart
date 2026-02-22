@@ -72,13 +72,64 @@ class SmallParallelogramWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final surface = theme.colorScheme.surface;
+
     return ClipPath(
       clipper: SmallBottomSkewClipper(),
       child: Container(
-        padding: const EdgeInsets.all(18),
-        color: Colors.blueAccent, // The color of the parallelogram
+        decoration: BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Color(0xFF2C2C32), // Lighter top-left
+              Color(0xFF141416),
+            ],
+          ),
+          color: surface.withValues(alpha: 0.6),
+          border: Border.all(color: Colors.white10),
+          borderRadius: BorderRadius.all(Radius.circular(24)),
+          boxShadow: [
+            BoxShadow(
+              color: surface.withValues(alpha: 0.3),
+              offset: const Offset(0, 20),
+              blurRadius: 20,
+            ),
+          ],
+        ),
+        padding: const EdgeInsets.all(18), // The color of the parallelogram
         child: child,
       ),
     );
   }
+}
+
+class SkewBorderPainter extends CustomPainter {
+  final double skew;
+
+  SkewBorderPainter({this.skew = 30});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors
+          .white10 // Your border color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5; // Your border thickness
+
+    // Use the exact same path logic as your clipper
+    final path = Path()
+      ..moveTo(0, 20)
+      ..lineTo(size.width, 0)
+      ..lineTo(size.width, size.height - skew)
+      ..lineTo(0, size.height)
+      ..close();
+
+    canvas.drawPath(path, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant SkewBorderPainter oldDelegate) =>
+      oldDelegate.skew != skew;
 }
