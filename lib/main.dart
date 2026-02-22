@@ -1,3 +1,4 @@
+import 'package:dicoding_flutter_beginner_app/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'pages/main_page.dart';
 
@@ -10,9 +11,10 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: AppTheme.darkThemeMode,
       debugShowCheckedModeBanner: false,
-      home: MainPage(),
+      home: const MainPage(),
     );
   }
 }
