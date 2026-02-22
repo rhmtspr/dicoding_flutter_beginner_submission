@@ -33,13 +33,13 @@ class CustomBottomNav extends StatelessWidget {
         color: surface.withValues(alpha: 0.6),
         border: Border.all(color: Colors.white10),
         borderRadius: BorderRadius.all(Radius.circular(24)),
-        boxShadow: [
-          BoxShadow(
-            color: surface.withValues(alpha: 0.3),
-            offset: const Offset(0, 20),
-            blurRadius: 20,
-          ),
-        ],
+        // boxShadow: [
+        //   BoxShadow(
+        //     color: surface.withValues(alpha: 0.3),
+        //     offset: const Offset(0, 20),
+        //     blurRadius: 20,
+        //   ),
+        // ],
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
