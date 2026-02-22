@@ -18,7 +18,12 @@ class HomePage extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Column(
             children: [
-              ParallelogramClipperWidget(
+              Parallelogram(
+                gradient: const LinearGradient(
+                  colors: [Color(0xFF282828), Color(0xFF191919)],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
                 child: Image.asset('images/bike_1.png'),
               ),
               // SizedBox(height: 8),
@@ -40,7 +45,12 @@ class HomePage extends StatelessWidget {
                           ),
                         );
                       },
-                      child: SmallParallelogramWidget(
+                      child: Parallelogram(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF282828), Color(0xFF191919)],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -49,9 +59,18 @@ class HomePage extends StatelessWidget {
                               child: FavoriteButton(),
                             ),
                             Center(child: Image.asset('images/bike_2.png')),
-                            Text('Road Bike'),
+                            Text(
+                              'Road Bike',
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 12,
+                              ),
+                            ),
                             Text('PEUGEOT - LR01'),
-                            Text('\$999.99'),
+                            Text(
+                              '\$999.99',
+                              style: TextStyle(color: Colors.grey.shade600),
+                            ),
                           ],
                         ),
                       ),
@@ -65,15 +84,20 @@ class HomePage extends StatelessWidget {
                           context,
                           MaterialPageRoute(
                             builder: (_) => const DetailPage(
-                              title: 'PEUGEOT - LR01',
+                              title: 'PUOGUT - PT03',
                               subtitle: 'Road Bike',
-                              price: '\$999.99',
+                              price: '\$799.99',
                               imagePath: 'images/helm.png',
                             ),
                           ),
                         );
                       },
-                      child: SmallParallelogramWidget(
+                      child: Parallelogram(
+                        gradient: const LinearGradient(
+                          colors: [Color(0xFF282828), Color(0xFF191919)],
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                        ),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -82,9 +106,18 @@ class HomePage extends StatelessWidget {
                               child: FavoriteButton(),
                             ),
                             Center(child: Image.asset('images/helm.png')),
-                            Text('Road Bike'),
-                            Text('PEUGEOT - LR01'),
-                            Text('\$999.99'),
+                            Text(
+                              'Wild Helm',
+                              style: TextStyle(
+                                color: Colors.grey.shade600,
+                                fontSize: 12,
+                              ),
+                            ),
+                            Text('LEMROU - LM02'),
+                            Text(
+                              '\$999.99',
+                              style: TextStyle(color: Colors.grey.shade600),
+                            ),
                           ],
                         ),
                       ),
