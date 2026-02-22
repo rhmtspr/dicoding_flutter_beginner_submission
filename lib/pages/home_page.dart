@@ -1,3 +1,4 @@
+import 'package:dicoding_flutter_beginner_app/pages/detail_page.dart';
 import 'package:dicoding_flutter_beginner_app/wigets/favorite_button.dart';
 import 'package:dicoding_flutter_beginner_app/wigets/parallelogram_widget.dart';
 import 'package:flutter/material.dart';
@@ -22,19 +23,34 @@ class HomePage extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Expanded(
-                  child: SmallParallelogramWidget(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Align(
-                          alignment: Alignment.centerRight,
-                          child: FavoriteButton(),
+                  child: GestureDetector(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const DetailPage(
+                            title: 'PEUGEOT - LR01',
+                            subtitle: 'Road Bike',
+                            price: '\$999.99',
+                            imagePath: 'images/bike_2.png',
+                          ),
                         ),
-                        Center(child: Image.asset('images/bike_2.png')),
-                        Text('Road Bike'),
-                        Text('PEUGEOT - LR01'),
-                        Text('\$999.99'),
-                      ],
+                      );
+                    },
+                    child: SmallParallelogramWidget(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: FavoriteButton(),
+                          ),
+                          Center(child: Image.asset('images/bike_2.png')),
+                          Text('Road Bike'),
+                          Text('PEUGEOT - LR01'),
+                          Text('\$999.99'),
+                        ],
+                      ),
                     ),
                   ),
                 ),
